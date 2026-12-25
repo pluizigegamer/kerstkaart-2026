@@ -6,26 +6,13 @@
   <meta name="theme-color" content="#0b2e24">
   <title>Fijne Kerst & een gelukkig 2027, Max!</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cinematic.css">
 </head>
 <body>
   <canvas id="snow" aria-hidden="true"></canvas>
 
   <main class="card-shell">
-    <section class="card" id="card" aria-label="Interactieve kerstkaart">
-      <div class="corner corner-left" aria-hidden="true">
-        <span class="star">✦</span>
-        <span class="branch branch-one"></span>
-        <span class="branch branch-two"></span>
-        <span class="berry berry-one"></span>
-        <span class="berry berry-two"></span>
-      </div>
-      <div class="corner corner-right" aria-hidden="true">
-        <span class="star">✦</span>
-        <span class="branch branch-one"></span>
-        <span class="branch branch-two"></span>
-        <span class="berry berry-one"></span>
-        <span class="berry berry-two"></span>
-      </div>
+    <section class="card cinematic-card" id="card" aria-label="Winterse nacht met een grote kerstboom">
 
       <header class="topbar">
         <p class="eyebrow"><span></span> VAN MAX <span></span></p>
@@ -34,26 +21,33 @@
         </button>
       </header>
 
-      <div class="layout">
-        <div class="content">
-          <p class="intro">een hartelijk</p>
-          <h1><span>Fijne</span> Kerst</h1>
-
-          <div class="year-mark" aria-label="2027">
-            <span>en een gelukkig</span>
-            <strong>2027</strong>
-          </div>
-
-          <p class="new-year">gelukkig nieuwjaar</p>
-          <p class="signature">Max <span>✦</span></p>
+      <div class="cinematic-world" aria-label="Grote kerstboom voor besneeuwde huizen">
+        <div class="sky-glow"></div>
+        <div class="distant-horizon"></div>
+        <div class="houses house-left" aria-hidden="true">
+          <span class="house-window"></span><span class="house-window"></span>
+        </div>
+        <div class="houses house-right" aria-hidden="true">
+          <span class="house-window"></span><span class="house-window"></span>
         </div>
 
-        <div class="photo-scene" aria-label="Besneeuwde stad met kerstboom en vuurwerk">
-          <div class="scene-fireworks"></div>
-          <div class="scene-town"></div>
-          <div class="scene-tree"></div>
-          <div class="scene-caption">een nieuw begin</div>
+        <div class="cinematic-title">
+          <p>Van Max</p>
+          <h1>Fijne Kerst</h1>
+          <div class="cinematic-subtitle">gelukkig nieuwjaar <strong>2027</strong></div>
         </div>
+
+        <div class="giant-tree" aria-hidden="true">
+          <div class="tree-star">✦</div>
+          <div class="tree-tier tier-one"></div>
+          <div class="tree-tier tier-two"></div>
+          <div class="tree-tier tier-three"></div>
+          <div class="tree-tier tier-four"></div>
+          <div class="tree-trunk"></div>
+          <div class="tree-lights"></div>
+        </div>
+
+        <div class="snow-ground"></div>
       </div>
 
       <footer>

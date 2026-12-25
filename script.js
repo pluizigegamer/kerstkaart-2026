@@ -150,5 +150,21 @@ function launchConfetti(amount = 90) {
 }
 
 window.addEventListener("resize", resizeSnow);
+
+const cinematicWorld = document.querySelector(".cinematic-world");
+function updateParallax(clientX, clientY) {
+  if (!cinematicWorld) return;
+  const horizontal = (clientX / window.innerWidth - 0.5) * 18;
+  const vertical = (clientY / window.innerHeight - 0.5) * 12;
+  cinematicWorld.style.setProperty("--mx", `${-horizontal}px`);
+  cinematicWorld.style.setProperty("--my", `${-vertical}px`);
+}
+
+window.addEventListener("pointermove", (event) => updateParallax(event.clientX, event.clientY));
+window.addEventListener("deviceorientation", (event) => {
+  if (event.gamma == null || event.beta == null) return;
+  updateParallax(window.innerWidth / 2 + event.gamma * 5, window.innerHeight / 2 + event.beta * 5);
+});
+
 resizeSnow();
 animateSnow();

@@ -1,0 +1,336 @@
+/* Cinematic fullscreen scene overrides */
+body {
+  background: #071b20;
+  overflow: hidden;
+}
+
+.card-shell {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  min-height: 0;
+  padding: 0;
+}
+
+.cinematic-card {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #081d22;
+  box-shadow: none;
+}
+
+.cinematic-card::after,
+.corner { display: none; }
+
+.topbar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 82px;
+  z-index: 20;
+  color: #fff;
+  mix-blend-mode: normal;
+}
+
+.topbar .eyebrow { color: rgba(255,255,255,.78); text-shadow: 0 2px 12px rgba(0,0,0,.45); }
+.topbar .eyebrow span { background: rgba(255,255,255,.55); }
+
+.sound-button {
+  border-color: rgba(255,255,255,.32);
+  color: #fff;
+  background: rgba(4,20,21,.18);
+  backdrop-filter: blur(8px);
+}
+
+.cinematic-world {
+  --mx: 0px;
+  --my: 0px;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(4,20,31,.08) 0%, rgba(4,20,31,.18) 48%, rgba(5,18,18,.72) 100%),
+    url("assets/winter-town.jpg") center 58% / cover no-repeat;
+  animation: cameraMove 18s ease-in-out infinite alternate;
+}
+
+.cinematic-world::before {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  z-index: 2;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255,228,173,.24), transparent 18%),
+    linear-gradient(90deg, rgba(2,14,18,.42), transparent 28%, transparent 72%, rgba(2,14,18,.38));
+  pointer-events: none;
+}
+
+.sky-glow {
+  position: absolute;
+  width: 55vw;
+  height: 55vw;
+  right: 8%;
+  top: -32vw;
+  z-index: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,221,159,.25), transparent 66%);
+  filter: blur(8px);
+}
+
+.distant-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18%;
+  height: 18%;
+  z-index: 3;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 8%, rgba(255,255,255,.025) 8% 8.4%),
+    linear-gradient(transparent, rgba(18,35,34,.58));
+  filter: blur(.2px);
+}
+
+.houses {
+  position: absolute;
+  z-index: 4;
+  bottom: 18%;
+  width: 170px;
+  height: 110px;
+  background: #263d38;
+  box-shadow:
+    inset 0 0 0 8px rgba(8,29,27,.25),
+    0 24px 28px rgba(0,0,0,.28);
+  transform: translate(var(--mx), var(--my));
+  transition: transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.houses::before {
+  content: "";
+  position: absolute;
+  left: -12%;
+  top: -62px;
+  width: 124%;
+  height: 72px;
+  background: #354a44;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 5px 3px rgba(0,0,0,.18));
+}
+
+.houses::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -82px;
+  width: 28px;
+  height: 42px;
+  background: #2a403b;
+  transform: translateX(-50%);
+}
+
+.house-left { left: 8%; }
+.house-right { right: 8%; transform: scale(.82) translate(var(--mx), var(--my)); }
+
+.house-window {
+  position: absolute;
+  z-index: 2;
+  width: 30px;
+  height: 38px;
+  left: 32px;
+  bottom: 22px;
+  border: 5px solid #182e2b;
+  background: #ffc778;
+  box-shadow: 0 0 18px rgba(255,188,95,.78), inset 0 0 8px rgba(255,255,255,.45);
+  animation: windowGlow 3.8s ease-in-out infinite alternate;
+}
+
+.house-window + .house-window { left: auto; right: 32px; animation-delay: -1.7s; }
+
+.cinematic-title {
+  position: absolute;
+  z-index: 10;
+  left: clamp(28px, 7vw, 110px);
+  top: 50%;
+  width: min(520px, 42vw);
+  transform: translateY(-48%) translate(var(--mx), var(--my));
+  color: white;
+  text-shadow: 0 8px 28px rgba(0,0,0,.56);
+  transition: transform .9s cubic-bezier(.2,.7,.2,1);
+}
+
+.cinematic-title p {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  font-size: 12px;
+  color: rgba(255,255,255,.72);
+}
+
+.cinematic-title h1 {
+  margin: 0;
+  text-align: left;
+  text-transform: none;
+  color: white;
+  font-size: clamp(58px, 8vw, 118px);
+  line-height: .82;
+  text-shadow: 0 12px 35px rgba(0,0,0,.5);
+}
+
+.cinematic-subtitle {
+  margin-top: 18px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: clamp(12px, 1.25vw, 18px);
+  color: rgba(255,255,255,.86);
+}
+
+.cinematic-subtitle strong {
+  color: #f2cf84;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.5em;
+  margin-left: 7px;
+}
+
+.giant-tree {
+  position: absolute;
+  z-index: 8;
+  left: 68%;
+  bottom: 7%;
+  width: min(38vw, 520px);
+  height: min(82vh, 760px);
+  transform: translateX(-50%) translate(var(--mx), var(--my));
+  transform-origin: bottom center;
+  filter: drop-shadow(0 30px 22px rgba(0,0,0,.38));
+  transition: transform .9s cubic-bezier(.2,.7,.2,1);
+}
+
+.tree-tier {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--tier-width);
+  height: var(--tier-height);
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.07) 0 2%, transparent 3%),
+    repeating-linear-gradient(35deg, rgba(255,255,255,.05) 0 3px, transparent 3px 12px),
+    linear-gradient(135deg, #153f30, #0b2c22 70%, #071b16);
+  clip-path: polygon(50% 0, 100% 100%, 72% 94%, 48% 100%, 22% 94%, 0 100%);
+  animation: branchSway 5s ease-in-out infinite alternate;
+}
+
+.tier-one { --tier-width: 33%; --tier-height: 30%; top: 8%; }
+.tier-two { --tier-width: 48%; --tier-height: 34%; top: 24%; }
+.tier-three { --tier-width: 64%; --tier-height: 38%; top: 43%; }
+.tier-four { --tier-width: 82%; --tier-height: 38%; top: 60%; }
+
+.tree-trunk {
+  position: absolute;
+  z-index: -1;
+  width: 11%;
+  height: 20%;
+  left: 44.5%;
+  bottom: -1%;
+  background: linear-gradient(90deg, #33251b, #72513a, #2e2118);
+}
+
+.tree-star {
+  position: absolute;
+  z-index: 12;
+  left: 50%;
+  top: 0;
+  color: #ffe0a3;
+  font-size: clamp(38px, 5vw, 72px);
+  text-shadow: 0 0 18px #ffc75d, 0 0 46px rgba(255,190,90,.7);
+  transform: translate(-50%, -38%);
+  animation: starPulse 1.8s ease-in-out infinite alternate;
+}
+
+.tree-lights,
+.tree-lights::before,
+.tree-lights::after {
+  position: absolute;
+  content: "";
+  z-index: 11;
+  inset: 12% 8% 8%;
+  background:
+    radial-gradient(circle at 30% 20%, #ffd67a 0 3px, transparent 4px),
+    radial-gradient(circle at 72% 28%, #ff8c73 0 3px, transparent 4px),
+    radial-gradient(circle at 48% 42%, #fff4ca 0 4px, transparent 5px),
+    radial-gradient(circle at 22% 58%, #78c1a2 0 3px, transparent 4px),
+    radial-gradient(circle at 70% 70%, #ffd67a 0 4px, transparent 5px),
+    radial-gradient(circle at 39% 82%, #ef7b67 0 3px, transparent 4px);
+  filter: drop-shadow(0 0 7px rgba(255,210,130,.9));
+  animation: lightChase 3s steps(3) infinite;
+}
+
+.tree-lights::before { inset: 0; transform: scale(.76) rotate(24deg); }
+.tree-lights::after { inset: 0; transform: scale(.9) rotate(-18deg); animation-delay: -1.4s; }
+
+.snow-ground {
+  position: absolute;
+  z-index: 7;
+  left: -10%;
+  right: -10%;
+  bottom: -12%;
+  height: 30%;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(255,255,255,.68), transparent 55%),
+    linear-gradient(180deg, rgba(226,238,232,.88), #b7c9c5);
+  border-radius: 50% 50% 0 0;
+  box-shadow: 0 -12px 30px rgba(235,246,241,.18);
+  transform: translate(var(--mx), var(--my));
+}
+
+footer {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  height: 58px;
+}
+
+.gift-button {
+  color: white;
+  text-shadow: 0 2px 12px rgba(0,0,0,.55);
+  background: rgba(7,29,28,.28);
+  border: 1px solid rgba(255,255,255,.18);
+  backdrop-filter: blur(8px);
+  border-radius: 4px;
+}
+
+@keyframes cameraMove {
+  0% { transform: scale(1.04) translate3d(-8px, 3px, 0); }
+  100% { transform: scale(1.09) translate3d(10px, -5px, 0); }
+}
+
+@keyframes branchSway { from { transform: translateX(-50%) rotate(-1deg); } to { transform: translateX(-50%) rotate(1deg); } }
+@keyframes starPulse { to { transform: translate(-50%, -38%) scale(1.12); } }
+@keyframes lightChase { 0%,100% { filter: hue-rotate(0deg) drop-shadow(0 0 7px rgba(255,210,130,.9)); } 50% { filter: hue-rotate(28deg) drop-shadow(0 0 12px rgba(255,230,160,1)); } }
+@keyframes windowGlow { to { background:#ffe2a3; box-shadow:0 0 24px rgba(255,188,95,.95); } }
+
+@media (max-width: 760px) {
+  .cinematic-world { background-position: 58% 58%; }
+  .cinematic-title {
+    left: 24px;
+    top: 38%;
+    width: calc(100% - 48px);
+  }
+  .cinematic-title h1 { font-size: clamp(54px, 16vw, 78px); }
+  .cinematic-subtitle { font-size: 11px; }
+  .giant-tree {
+    left: 62%;
+    bottom: 4%;
+    width: 72vw;
+    height: 62vh;
+  }
+  .houses { bottom: 16%; width: 120px; height: 78px; }
+  .house-left { left: 2%; }
+  .house-right { right: -4%; }
+  footer { bottom: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-world, .tree-tier, .tree-star, .tree-lights, .house-window { animation: none; }
+}
