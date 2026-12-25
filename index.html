@@ -31,12 +31,12 @@
         <div class="snow-tracks" aria-hidden="true"></div>
         <div class="mist mist-one" aria-hidden="true"></div>
         <div class="mist mist-two" aria-hidden="true"></div>
-        <div class="houses house-left" aria-hidden="true">
-          <span class="house-window"></span><span class="house-window"></span>
-        </div>
-        <div class="houses house-right" aria-hidden="true">
-          <span class="house-window"></span><span class="house-window"></span>
-        </div>
+        <div class="houses house-left house-a" aria-hidden="true"><span class="house-window"></span><span class="house-window"></span></div>
+        <div class="houses house-left house-b" aria-hidden="true"><span class="house-window"></span><span class="house-window"></span></div>
+        <div class="houses house-left house-c" aria-hidden="true"><span class="house-window"></span><span class="house-window"></span></div>
+        <div class="houses house-right house-d" aria-hidden="true"><span class="house-window"></span><span class="house-window"></span></div>
+        <div class="houses house-right house-e" aria-hidden="true"><span class="house-window"></span><span class="house-window"></span></div>
+        <div class="houses house-right house-f" aria-hidden="true"><span class="house-window"></span><span class="house-window"></span></div>
 
         <div class="cinematic-title">
           <p>Van Max</p>
@@ -45,6 +45,7 @@
         </div>
 
         <div class="giant-tree" aria-hidden="true">
+          <div class="giant-tree-photo"></div>
           <div class="tree-star">✦</div>
           <div class="tree-tier tier-one"></div>
           <div class="tree-tier tier-two"></div>
@@ -62,28 +63,9 @@
         <div class="snow-ground"></div>
       </div>
 
-      <footer>
-        <button class="gift-button" id="giftButton" type="button">
-          <span class="gift-icon" aria-hidden="true">🎁</span>
-          <span>Klik voor een verrassing</span>
-        </button>
-      </footer>
+      <div class="scene-vignette" aria-hidden="true"></div>
     </section>
   </main>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <div class="modal" id="modal" aria-hidden="true">
-    <div class="modal-backdrop" data-close></div>
-    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" type="button" data-close aria-label="Sluiten">×</button>
-      <div class="modal-gift" aria-hidden="true">🎁</div>
-      <p class="modal-kicker">Voor mijn favoriete mensen</p>
-      <h2 id="modalTitle">Jullie zijn mijn mooiste<br>kerstcadeau.</h2>
-      <p>Bedankt voor alle leuke momenten samen.<br>Op nog een prachtig 2027! 🥂</p>
-      <button class="toast-button" id="toastButton" type="button">Op jullie!</button>
-    </section>
-  </div>
 
   <script src="script.js"></script>
 </body>

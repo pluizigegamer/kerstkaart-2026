@@ -1,9 +1,5 @@
 const snowCanvas = document.getElementById("snow");
 const ctx = snowCanvas.getContext("2d");
-const giftButton = document.getElementById("giftButton");
-const modal = document.getElementById("modal");
-const toastButton = document.getElementById("toastButton");
-const toast = document.getElementById("toast");
 const soundButton = document.getElementById("soundButton");
 const soundIcon = document.getElementById("soundIcon");
 
@@ -23,7 +19,7 @@ function resizeSnow() {
   snowCanvas.style.height = `${height}px`;
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-  const count = Math.min(120, Math.floor(width / 8));
+  const count = Math.min(360, Math.floor(width / 3.2));
   flakes = Array.from({ length: count }, () => createFlake(true));
 }
 
@@ -85,36 +81,6 @@ soundButton.addEventListener("click", () => {
     audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
     playChime();
   }
-});
-
-function openModal() {
-  modal.classList.add("open");
-  modal.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-  playChime();
-  launchConfetti();
-}
-
-function closeModal() {
-  modal.classList.remove("open");
-  modal.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-}
-
-giftButton.addEventListener("click", openModal);
-modal.querySelectorAll("[data-close]").forEach((element) => element.addEventListener("click", closeModal));
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeModal();
-});
-
-let toastTimer;
-toastButton.addEventListener("click", () => {
-  closeModal();
-  launchConfetti(180);
-  toast.textContent = "Op jullie: fijne feestdagen & een geweldige 2027! 🥂";
-  toast.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"), 4200);
 });
 
 function launchConfetti(amount = 90) {

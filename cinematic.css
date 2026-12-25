@@ -131,6 +131,22 @@ body {
 
 .house-left { left: 8%; }
 .house-right { right: 8%; transform: scale(.82) translate(var(--mx), var(--my)); }
+.house-a { left: 3%; bottom: 23%; transform: scale(.72); }
+.house-b { left: 17%; bottom: 20%; transform: scale(.58); }
+.house-c { left: 31%; bottom: 25%; transform: scale(.48); }
+.house-d { right: 2%; bottom: 23%; transform: scale(.72); }
+.house-e { right: 16%; bottom: 20%; transform: scale(.58); }
+.house-f { right: 29%; bottom: 25%; transform: scale(.48); }
+
+.scene-vignette {
+  position: absolute;
+  z-index: 18;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(2,13,16,.48), transparent 18%, transparent 82%, rgba(2,13,16,.48)),
+    radial-gradient(ellipse at center, transparent 48%, rgba(2,12,15,.56) 100%);
+}
 
 .house-window {
   position: absolute;
@@ -272,6 +288,38 @@ body {
   margin-left: 7px;
 }
 
+.giant-tree-photo {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: 1%;
+  width: 78%;
+  height: 70%;
+  transform: translateX(-50%);
+  background:
+    linear-gradient(180deg, transparent 20%, rgba(2,22,19,.05) 62%, rgba(2,22,19,.58)),
+    url("assets/giant-tree.jpg") 58% 66% / cover no-repeat;
+  clip-path: polygon(50% 0, 86% 43%, 100% 100%, 0 100%, 14% 43%);
+  opacity: .96;
+  filter: saturate(.82) contrast(1.08) brightness(.82);
+  mix-blend-mode: multiply;
+  animation: photoBreath 12s ease-in-out infinite alternate;
+}
+
+.giant-tree-photo::after {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  background:
+    radial-gradient(circle at 18% 32%, #fff5bb 0 4px, transparent 5px),
+    radial-gradient(circle at 72% 24%, #ff9e77 0 5px, transparent 6px),
+    radial-gradient(circle at 43% 52%, #fff4a6 0 5px, transparent 6px),
+    radial-gradient(circle at 82% 68%, #ffd27a 0 4px, transparent 5px),
+    radial-gradient(circle at 28% 75%, #7ed9bc 0 4px, transparent 5px);
+  filter: drop-shadow(0 0 12px rgba(255,218,148,.9));
+  animation: lightChase 2.4s steps(3) infinite;
+}
+
 .giant-tree {
   position: absolute;
   z-index: 8;
@@ -404,6 +452,12 @@ body {
   transform: translate(var(--mx), var(--my));
 }
 
+footer,
+.gift-button,
+.gift-icon {
+  display: none;
+}
+
 footer {
   position: absolute;
   z-index: 20;
@@ -427,6 +481,7 @@ footer {
   100% { transform: scale(1.09) translate3d(10px, -5px, 0); }
 }
 
+@keyframes photoBreath { from { transform: translateX(-50%) scale(1.02) translateY(2px); filter: saturate(.82) contrast(1.08) brightness(.82); } to { transform: translateX(-50%) scale(1.07) translateY(-4px); filter: saturate(.92) contrast(1.12) brightness(.9); } }
 @keyframes branchSway { from { transform: translateX(-50%) rotate(-1deg); } to { transform: translateX(-50%) rotate(1deg); } }
 @keyframes starPulse { to { transform: translate(-50%, -38%) scale(1.12); } }
 @keyframes lightChase { 0%,100% { filter: hue-rotate(0deg) drop-shadow(0 0 7px rgba(255,210,130,.9)); } 50% { filter: hue-rotate(28deg) drop-shadow(0 0 12px rgba(255,230,160,1)); } }
