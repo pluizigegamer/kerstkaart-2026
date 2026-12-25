@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b2e24">
+  <title>Fijne Kerst & een gelukkig 2027, Max!</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <main class="card-shell">
+    <section class="card" id="card" aria-label="Interactieve kerstkaart">
+      <div class="corner corner-left" aria-hidden="true">
+        <span class="star">✦</span>
+        <span class="branch branch-one"></span>
+        <span class="branch branch-two"></span>
+        <span class="berry berry-one"></span>
+        <span class="berry berry-two"></span>
+      </div>
+      <div class="corner corner-right" aria-hidden="true">
+        <span class="star">✦</span>
+        <span class="branch branch-one"></span>
+        <span class="branch branch-two"></span>
+        <span class="berry berry-one"></span>
+        <span class="berry berry-two"></span>
+      </div>
+
+      <header class="topbar">
+        <p class="eyebrow"><span></span> VAN MAX <span></span></p>
+        <button class="sound-button" id="soundButton" type="button" aria-label="Geluid aanzetten" aria-pressed="false">
+          <span id="soundIcon">♪</span>
+        </button>
+      </header>
+
+      <div class="content">
+        <p class="intro">een hartelijk</p>
+        <h1><span>Fijne</span> Kerst</h1>
+        <div class="wreath" aria-hidden="true">
+          <div class="wreath-ring"></div>
+          <span class="ornament ornament-red"></span>
+          <span class="ornament ornament-gold"></span>
+          <span class="ornament ornament-blue"></span>
+          <span class="bow bow-left"></span>
+          <span class="bow bow-right"></span>
+          <span class="bow-knot"></span>
+          <div class="wreath-year">2027</div>
+        </div>
+
+        <p class="wish">en een</p>
+        <p class="new-year">gelukkig nieuwjaar</p>
+        <p class="signature">Max <span>✦</span></p>
+      </div>
+
+      <footer>
+        <button class="gift-button" id="giftButton" type="button">
+          <span class="gift-icon" aria-hidden="true">🎁</span>
+          <span>Klik voor een verrassing</span>
+        </button>
+      </footer>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" data-close aria-label="Sluiten">×</button>
+      <div class="modal-gift" aria-hidden="true">🎁</div>
+      <p class="modal-kicker">Voor mijn favoriete mensen</p>
+      <h2 id="modalTitle">Jullie zijn mijn mooiste<br>kerstcadeau.</h2>
+      <p>Bedankt voor alle leuke momenten samen.<br>Op nog een prachtig 2027! 🥂</p>
+      <button class="toast-button" id="toastButton" type="button">Op jullie!</button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
