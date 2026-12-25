@@ -3,6 +3,17 @@ body {
   overflow: hidden;
 }
 
+#snow,
+#fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#snow { z-index: 4; pointer-events: none; }
+#fireworks { z-index: 6; pointer-events: none; }
+
 .card-shell,
 .redesign-card,
 .photo-stage {
@@ -190,9 +201,49 @@ body {
   background: rgba(255,255,255,.5);
 }
 
+.photo-stage::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  left: -25%;
+  right: -25%;
+  bottom: -18%;
+  height: 38%;
+  background: linear-gradient(180deg, transparent, rgba(220,235,236,.08));
+  filter: blur(18px);
+  transform: rotate(-4deg);
+  animation: mistMove 9s ease-in-out infinite alternate;
+}
+
+@keyframes mistMove {
+  0% { transform: translateX(-5%) rotate(-4deg); opacity: .35; }
+  100% { transform: translateX(7%) rotate(2deg); opacity: .8; }
+}
+
 @keyframes slowPhotoMove {
   0% { transform: scale(1.02) translate3d(-1.2%, .4%, 0); }
+  50% { transform: scale(1.065) translate3d(.2%, -.8%, 0); }
   100% { transform: scale(1.09) translate3d(1.2%, -1.1%, 0); }
+}
+
+.redesign-title h1 {
+  animation: titleReveal 1.8s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.redesign-title p,
+.redesign-title span,
+.redesign-title strong {
+  animation: copyRise 1.4s .35s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes titleReveal {
+  0% { opacity: 0; transform: translateY(35px) scale(.96); filter: blur(8px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes copyRise {
+  0% { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
 @media (max-width: 760px) {

@@ -2,6 +2,13 @@ const snowCanvas = document.getElementById("snow");
 const ctx = snowCanvas.getContext("2d");
 const soundButton = document.getElementById("soundButton");
 const soundIcon = document.getElementById("soundIcon");
+const fireworksCanvas = document.getElementById("fireworks");
+const fireworksCtx = fireworksCanvas.getContext("2d");
+let fireworkWidth = 0;
+let fireworkHeight = 0;
+let fireworkParticles = [];
+let pointerX = window.innerWidth / 2;
+let pointerY = window.innerHeight / 2;
 
 let width = 0;
 let height = 0;
@@ -19,7 +26,7 @@ function resizeSnow() {
   snowCanvas.style.height = `${height}px`;
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-  const count = Math.min(360, Math.floor(width / 3.2));
+  const count = Math.min(520, Math.floor(width / 2.5));
   flakes = Array.from({ length: count }, () => createFlake(true));
 }
 
@@ -32,6 +39,72 @@ function createFlake(randomY = false) {
     drift: (Math.random() - 0.5) * 0.45,
     opacity: Math.random() * 0.5 + 0.25
   };
+}
+
+function resizeFireworks() {
+  const ratio = window.devicePixelRatio || 1;
+  fireworkWidth = window.innerWidth;
+  fireworkHeight = window.innerHeight;
+  fireworksCanvas.width = fireworkWidth * ratio;
+  fireworksCanvas.height = fireworkHeight * ratio;
+  fireworksCanvas.style.width = `${fireworkWidth}px`;
+  fireworksCanvas.style.height = `${fireworkHeight}px`;
+  fireworksCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+
+function createBurst(x, y, colorOverride) {
+  const colors = colorOverride ? [colorOverride] : ["#ffd98a", "#f1a6b5", "#a6d9cf", "#dfeaff", "#ffb36b"];
+  const count = 70;
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.12;
+    const speed = 2 + Math.random() * 5.5;
+    fireworkParticles.push({
+      x,
+      y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      gravity: 0.035 + Math.random() * 0.025,
+      drag: 0.985,
+      life: 70 + Math.random() * 35,
+      maxLife: 105,
+      size: 1 + Math.random() * 2,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      trail: Math.random() > 0.45
+    });
+  }
+}
+
+function animateFireworks() {
+  fireworksCtx.clearRect(0, 0, fireworkWidth, fireworkHeight);
+  for (let i = fireworkParticles.length - 1; i >= 0; i--) {
+    const particle = fireworkParticles[i];
+    particle.vx *= particle.drag;
+    particle.vy *= particle.drag;
+    particle.vy += particle.gravity;
+    particle.x += particle.vx;
+    particle.y += particle.vy;
+    particle.life--;
+
+    const alpha = Math.max(0, particle.life / particle.maxLife);
+    fireworksCtx.beginPath();
+    fireworksCtx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+    fireworksCtx.fillStyle = particle.color;
+    fireworksCtx.globalAlpha = alpha;
+    fireworksCtx.fill();
+
+    if (particle.trail) {
+      fireworksCtx.beginPath();
+      fireworksCtx.moveTo(particle.x, particle.y);
+      fireworksCtx.lineTo(particle.x - particle.vx * 2.5, particle.y - particle.vy * 2.5);
+      fireworksCtx.strokeStyle = particle.color;
+      fireworksCtx.globalAlpha = alpha * 0.45;
+      fireworksCtx.stroke();
+    }
+
+    if (particle.life <= 0) fireworkParticles.splice(i, 1);
+  }
+  fireworksCtx.globalAlpha = 1;
+  requestAnimationFrame(animateFireworks);
 }
 
 function animateSnow() {
@@ -115,7 +188,10 @@ function launchConfetti(amount = 90) {
   }
 }
 
-window.addEventListener("resize", resizeSnow);
+window.addEventListener("resize", () => {
+  resizeSnow();
+  resizeFireworks();
+});
 
 const photoStage = document.querySelector(".photo-stage");
 const moodButton = document.getElementById("moodButton");
@@ -136,26 +212,33 @@ function updateParallax(clientX, clientY) {
   photoStage.style.setProperty("--pointer-y", `${y}px`);
 }
 
-window.addEventListener("pointermove", (event) => updateParallax(event.clientX, event.clientY));
-window.addEventListener("deviceorientation", (event) => {
-  if (event.gamma == null || event.beta == null) return;
-  updateParallax(window.innerWidth / 2 + event.gamma * 5, window.innerHeight / 2 + event.beta * 5);
+window.addEventListener("pointermove", (event) => {
+  pointerX = event.clientX;
+  pointerY = event.clientY;
+  updateParallax(event.clientX, event.clientY);
 });
 
-const cinematicWorld = document.querySelector(".cinematic-world");
-function updateParallax(clientX, clientY) {
-  if (!cinematicWorld) return;
-  const horizontal = (clientX / window.innerWidth - 0.5) * 18;
-  const vertical = (clientY / window.innerHeight - 0.5) * 12;
-  cinematicWorld.style.setProperty("--mx", `${-horizontal}px`);
-  cinematicWorld.style.setProperty("--my", `${-vertical}px`);
-}
+window.addEventListener("pointerdown", (event) => {
+  if (event.target.closest("button")) return;
+  createBurst(event.clientX, event.clientY);
+  playTone(180 + Math.random() * 220, 0, 0.12);
+});
 
-window.addEventListener("pointermove", (event) => updateParallax(event.clientX, event.clientY));
 window.addEventListener("deviceorientation", (event) => {
   if (event.gamma == null || event.beta == null) return;
   updateParallax(window.innerWidth / 2 + event.gamma * 5, window.innerHeight / 2 + event.beta * 5);
 });
 
 resizeSnow();
+resizeFireworks();
 animateSnow();
+animateFireworks();
+
+setInterval(() => {
+  const x = fireworkWidth * (0.18 + Math.random() * 0.64);
+  const y = fireworkHeight * (0.12 + Math.random() * 0.38);
+  createBurst(x, y);
+  if (Math.random() > 0.58) {
+    setTimeout(() => createBurst(x + (Math.random() - 0.5) * 180, y + (Math.random() - 0.5) * 100), 260);
+  }
+}, 2200);
