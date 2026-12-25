@@ -117,6 +117,31 @@ function launchConfetti(amount = 90) {
 
 window.addEventListener("resize", resizeSnow);
 
+const photoStage = document.querySelector(".photo-stage");
+const moodButton = document.getElementById("moodButton");
+const moodIcon = document.getElementById("moodIcon");
+
+moodButton?.addEventListener("click", () => {
+  const warm = photoStage.classList.toggle("warm");
+  moodButton.setAttribute("aria-pressed", String(warm));
+  moodIcon.textContent = warm ? "●" : "◐";
+  playChime();
+});
+
+function updateParallax(clientX, clientY) {
+  if (!photoStage) return;
+  const x = (clientX / window.innerWidth - 0.5) * -12;
+  const y = (clientY / window.innerHeight - 0.5) * -8;
+  photoStage.style.setProperty("--pointer-x", `${x}px`);
+  photoStage.style.setProperty("--pointer-y", `${y}px`);
+}
+
+window.addEventListener("pointermove", (event) => updateParallax(event.clientX, event.clientY));
+window.addEventListener("deviceorientation", (event) => {
+  if (event.gamma == null || event.beta == null) return;
+  updateParallax(window.innerWidth / 2 + event.gamma * 5, window.innerHeight / 2 + event.beta * 5);
+});
+
 const cinematicWorld = document.querySelector(".cinematic-world");
 function updateParallax(clientX, clientY) {
   if (!cinematicWorld) return;
