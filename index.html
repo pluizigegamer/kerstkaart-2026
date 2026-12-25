@@ -7,63 +7,38 @@
   <title>Fijne Kerst & een gelukkig 2027, Max!</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="cinematic.css">
+  <link rel="stylesheet" href="redesign.css">
 </head>
 <body>
   <canvas id="snow" aria-hidden="true"></canvas>
 
   <main class="card-shell">
-    <section class="card cinematic-card" id="card" aria-label="Winterse nacht met een grote kerstboom">
+    <section class="card redesign-card" aria-label="Kerstkaart van Max">
+      <div class="photo-stage">
+        <img class="photo-main" src="assets/winter-town.jpg" alt="Besneeuwde winterse stad">
+        <div class="photo-zoom"></div>
+        <div class="photo-vignette"></div>
 
-      <header class="topbar">
-        <p class="eyebrow"><span></span> VAN MAX <span></span></p>
-        <button class="sound-button" id="soundButton" type="button" aria-label="Geluid aanzetten" aria-pressed="false">
-          <span id="soundIcon">♪</span>
-        </button>
-      </header>
-
-      <div class="cinematic-world" aria-label="Grote kerstboom voor besneeuwde huizen">
-        <div class="sky-glow"></div>
-        <div class="distant-horizon"></div>
-        <div class="pine-line pine-left" aria-hidden="true"></div>
-        <div class="pine-line pine-right" aria-hidden="true"></div>
-        <div class="lamp lamp-left" aria-hidden="true"><span></span></div>
-        <div class="lamp lamp-right" aria-hidden="true"><span></span></div>
-        <div class="snow-tracks" aria-hidden="true"></div>
-        <div class="mist mist-one" aria-hidden="true"></div>
-        <div class="mist mist-two" aria-hidden="true"></div>
-        <div class="houses house-left house-a" aria-hidden="true"><span class="house-window"></span><span class="house-window"></span></div>
-        <div class="houses house-left house-b" aria-hidden="true"><span class="house-window"></span><span class="house-window"></span></div>
-        <div class="houses house-left house-c" aria-hidden="true"><span class="house-window"></span><span class="house-window"></span></div>
-        <div class="houses house-right house-d" aria-hidden="true"><span class="house-window"></span><span class="house-window"></span></div>
-        <div class="houses house-right house-e" aria-hidden="true"><span class="house-window"></span><span class="house-window"></span></div>
-        <div class="houses house-right house-f" aria-hidden="true"><span class="house-window"></span><span class="house-window"></span></div>
-
-        <div class="cinematic-title">
+        <header class="redesign-header">
           <p>Van Max</p>
-          <h1>Fijne Kerst</h1>
-          <div class="cinematic-subtitle">gelukkig nieuwjaar <strong>2027</strong></div>
+          <button class="sound-button" id="soundButton" type="button" aria-label="Geluid aanzetten" aria-pressed="false">
+            <span id="soundIcon">♪</span>
+          </button>
+        </header>
+
+        <div class="redesign-title">
+          <p>een fijne</p>
+          <h1>Kerst</h1>
+          <span>en een gelukkig nieuwjaar</span>
+          <strong>2027</strong>
         </div>
 
-        <div class="giant-tree" aria-hidden="true">
-          <div class="giant-tree-photo"></div>
-          <div class="tree-star">✦</div>
-          <div class="tree-tier tier-one"></div>
-          <div class="tree-tier tier-two"></div>
-          <div class="tree-tier tier-three"></div>
-          <div class="tree-tier tier-four"></div>
-          <div class="tree-trunk"></div>
-          <div class="tree-lights"></div>
-          <div class="garland garland-one"></div>
-          <div class="garland garland-two"></div>
-          <div class="garland garland-three"></div>
+        <div class="lower-caption">
+          <span>Max</span>
+          <i></i>
+          <span>2027</span>
         </div>
-
-        <div class="foreground-fir fir-left" aria-hidden="true"></div>
-        <div class="foreground-fir fir-right" aria-hidden="true"></div>
-        <div class="snow-ground"></div>
       </div>
-
-      <div class="scene-vignette" aria-hidden="true"></div>
     </section>
   </main>
 

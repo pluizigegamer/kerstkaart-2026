@@ -1,0 +1,192 @@
+body {
+  background: #09191d;
+  overflow: hidden;
+}
+
+.card-shell,
+.redesign-card,
+.photo-stage {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.photo-stage {
+  position: relative;
+  overflow: hidden;
+  background: #0a1a1d;
+  isolation: isolate;
+}
+
+.photo-main {
+  position: absolute;
+  inset: -3%;
+  width: 106%;
+  height: 106%;
+  object-fit: cover;
+  object-position: 58% 52%;
+  filter: saturate(.72) contrast(1.08) brightness(.68);
+  animation: slowPhotoMove 22s cubic-bezier(.38,.01,.62,.99) infinite alternate;
+}
+
+.photo-zoom {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(4,18,24,.26), transparent 38%, rgba(4,13,16,.48)),
+    radial-gradient(circle at 72% 34%, rgba(232,220,175,.14), transparent 18%);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.photo-vignette {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(4,13,16,.66), transparent 30%, transparent 72%, rgba(4,13,16,.38)),
+    radial-gradient(ellipse at center, transparent 42%, rgba(3,12,15,.64) 118%);
+  pointer-events: none;
+}
+
+.redesign-header {
+  position: absolute;
+  z-index: 10;
+  left: clamp(20px, 5vw, 84px);
+  right: clamp(20px, 5vw, 84px);
+  top: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+}
+
+.redesign-header p {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: .42em;
+  font-size: 11px;
+  text-shadow: 0 2px 12px rgba(0,0,0,.45);
+}
+
+.redesign-header .sound-button {
+  position: static;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.38);
+  color: #fff;
+  background: rgba(5,18,21,.18);
+  backdrop-filter: blur(10px);
+}
+
+.redesign-title {
+  position: absolute;
+  z-index: 8;
+  left: clamp(24px, 7vw, 112px);
+  bottom: clamp(62px, 11vh, 118px);
+  width: min(720px, 70vw);
+  color: #fff;
+  text-shadow: 0 12px 34px rgba(2,10,13,.72);
+}
+
+.redesign-title p {
+  margin: 0 0 6px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(20px, 2vw, 34px);
+  font-style: italic;
+  opacity: .88;
+}
+
+.redesign-title h1 {
+  margin: 0;
+  text-align: left;
+  text-transform: uppercase;
+  color: #fff;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(82px, 13vw, 190px);
+  line-height: .72;
+  letter-spacing: .02em;
+  font-weight: 600;
+}
+
+.redesign-title span {
+  display: block;
+  margin-top: 22px;
+  text-transform: uppercase;
+  letter-spacing: .28em;
+  font-size: clamp(10px, 1.1vw, 16px);
+}
+
+.redesign-title strong {
+  display: block;
+  margin-top: 4px;
+  color: #e8c98a;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(38px, 5vw, 72px);
+  line-height: 1;
+}
+
+.lower-caption {
+  position: absolute;
+  z-index: 8;
+  right: clamp(20px, 5vw, 84px);
+  bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: rgba(255,255,255,.72);
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  font-size: 10px;
+}
+
+.lower-caption i {
+  width: 52px;
+  height: 1px;
+  background: rgba(255,255,255,.5);
+}
+
+@keyframes slowPhotoMove {
+  0% { transform: scale(1.02) translate3d(-1.2%, .4%, 0); }
+  100% { transform: scale(1.09) translate3d(1.2%, -1.1%, 0); }
+}
+
+@media (max-width: 760px) {
+  .photo-main {
+    object-position: 58% 50%;
+  }
+
+  .redesign-header {
+    top: 18px;
+  }
+
+  .redesign-title {
+    left: 24px;
+    bottom: 72px;
+    width: calc(100% - 48px);
+  }
+
+  .redesign-title h1 {
+    font-size: clamp(74px, 24vw, 112px);
+  }
+
+  .redesign-title span {
+    letter-spacing: .16em;
+  }
+
+  .lower-caption {
+    right: 24px;
+    bottom: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-main { animation: none; }
+}
