@@ -147,6 +147,86 @@ body {
 
 .house-window + .house-window { left: auto; right: 32px; animation-delay: -1.7s; }
 
+.pine-line {
+  position: absolute;
+  z-index: 5;
+  bottom: 18%;
+  width: 320px;
+  height: 210px;
+  opacity: .82;
+  background:
+    linear-gradient(145deg, transparent 49%, #102f27 50% 53%, transparent 54%) 0 50% / 70px 150px,
+    radial-gradient(ellipse at 50% 100%, #163e32 0 30%, transparent 31%) 0 100% / 80px 150px;
+  filter: drop-shadow(0 14px 10px rgba(0,0,0,.22));
+  transform: translate(var(--mx), var(--my));
+}
+.pine-left { left: -25px; }
+.pine-right { right: 20px; transform: scale(.72) translate(var(--mx), var(--my)); }
+
+.lamp {
+  position: absolute;
+  z-index: 9;
+  bottom: 18%;
+  width: 7px;
+  height: 150px;
+  background: linear-gradient(90deg, #17231f, #526057, #17231f);
+  filter: drop-shadow(0 10px 8px rgba(0,0,0,.25));
+}
+.lamp-left { left: 26%; }
+.lamp-right { right: 26%; }
+.lamp::before {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  left: -14px;
+  top: -18px;
+  border: 5px solid #26372f;
+  background: #ffd997;
+  clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+  box-shadow: 0 0 22px rgba(255,199,112,.82);
+  animation: windowGlow 4.2s ease-in-out infinite alternate;
+}
+.lamp::after {
+  content: "";
+  position: absolute;
+  left: -52px;
+  top: -38px;
+  width: 110px;
+  height: 170px;
+  background: radial-gradient(ellipse at 50% 12%, rgba(255,215,145,.28), transparent 58%);
+  pointer-events: none;
+}
+
+.snow-tracks {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: 6%;
+  width: 250px;
+  height: 180px;
+  transform: translateX(-50%) perspective(300px) rotateX(62deg);
+  background:
+    radial-gradient(ellipse at 34% 45%, rgba(75,91,87,.42) 0 2px, transparent 3px),
+    radial-gradient(ellipse at 61% 64%, rgba(75,91,87,.38) 0 2px, transparent 3px);
+  background-size: 28px 38px;
+  opacity: .48;
+}
+
+.mist {
+  position: absolute;
+  z-index: 12;
+  width: 55%;
+  height: 70px;
+  bottom: 22%;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, rgba(220,235,229,.16), transparent);
+  filter: blur(12px);
+  animation: mistDrift 14s ease-in-out infinite alternate;
+}
+.mist-one { left: -20%; }
+.mist-two { right: -25%; bottom: 34%; animation-delay: -7s; }
+
 .cinematic-title {
   position: absolute;
   z-index: 10;
@@ -265,7 +345,49 @@ body {
 }
 
 .tree-lights::before { inset: 0; transform: scale(.76) rotate(24deg); }
-.tree-lights::after { inset: 0; transform: scale(.9) rotate(-18deg); animation-delay: -1.4s; }
+..tree-lights::after { inset: 0; transform: scale(.9) rotate(-18deg); animation-delay: -1.4s; }
+
+.garland {
+  position: absolute;
+  z-index: 13;
+  left: 50%;
+  width: var(--garland-width);
+  height: 28px;
+  border-bottom: 3px solid #c9ae70;
+  border-radius: 0 0 50% 50%;
+  transform: translateX(-50%);
+  opacity: .78;
+  filter: drop-shadow(0 0 5px rgba(255,214,145,.5));
+}
+.garland::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  right: 16%;
+  bottom: -5px;
+  border-radius: 50%;
+  background: #bd3737;
+  box-shadow: -55px 4px 0 #f0cc7d, -110px 2px 0 #d8e0c8;
+}
+.garland-one { --garland-width: 34%; top: 26%; }
+.garland-two { --garland-width: 58%; top: 44%; }
+.garland-three { --garland-width: 78%; top: 61%; }
+
+.foreground-fir {
+  position: absolute;
+  z-index: 14;
+  bottom: 2%;
+  width: 220px;
+  height: 270px;
+  opacity: .9;
+  background:
+    linear-gradient(145deg, transparent 49%, #0b2c22 50%) 50% 0 / 85% 25%,
+    conic-gradient(from 150deg at 50% 100%, transparent 0 8%, #12382e 8% 17%, transparent 17% 83%, #12382e 83% 92%, transparent 92%) 50% 0 / 100% 100%;
+  filter: drop-shadow(0 20px 18px rgba(0,0,0,.38));
+}
+.fir-left { left: -70px; }
+.fir-right { right: -70px; transform: scale(.78); transform-origin: bottom right; }
 
 .snow-ground {
   position: absolute;
@@ -309,6 +431,7 @@ footer {
 @keyframes starPulse { to { transform: translate(-50%, -38%) scale(1.12); } }
 @keyframes lightChase { 0%,100% { filter: hue-rotate(0deg) drop-shadow(0 0 7px rgba(255,210,130,.9)); } 50% { filter: hue-rotate(28deg) drop-shadow(0 0 12px rgba(255,230,160,1)); } }
 @keyframes windowGlow { to { background:#ffe2a3; box-shadow:0 0 24px rgba(255,188,95,.95); } }
+@keyframes mistDrift { from { transform: translateX(-4%) scaleX(.9); opacity:.35; } to { transform: translateX(18%) scaleX(1.12); opacity:.7; } }
 
 @media (max-width: 760px) {
   .cinematic-world { background-position: 58% 58%; }
