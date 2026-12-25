@@ -20,8 +20,8 @@ body {
   place-items: center;
   color: var(--ink);
   background:
-    radial-gradient(circle at 50% 20%, rgba(255, 248, 215, .12), transparent 28rem),
-    linear-gradient(145deg, #071d17 0%, #0d392d 58%, #08241c 100%);
+    linear-gradient(rgba(5, 29, 25, .38), rgba(5, 29, 25, .68)),
+    url("assets/winter-town.jpg") center / cover fixed;
   font-family: "DM Sans", sans-serif;
 }
 
@@ -276,6 +276,102 @@ h1 span {
 
 .signature span { color: var(--gold); font-size: 11px; margin-left: 4px; }
 
+.layout {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 48% 52%;
+  position: relative;
+  z-index: 3;
+}
+
+.layout .content {
+  padding: 24px 40px 20px;
+  justify-content: center;
+}
+
+.year-mark {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin: 22px 0 8px;
+  color: #7a806f;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 17px;
+  font-style: italic;
+}
+
+.year-mark strong {
+  color: #b89a62;
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+.photo-scene {
+  position: relative;
+  margin: 8px 28px 24px 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #102a25;
+  box-shadow: 0 16px 36px rgba(21, 45, 35, .18);
+}
+
+.scene-town,
+.scene-fireworks,
+.scene-tree {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.scene-town {
+  z-index: 1;
+  background-image:
+    linear-gradient(to bottom, transparent 55%, rgba(8, 24, 21, .72)),
+    url("assets/winter-town.jpg");
+  filter: saturate(.72) contrast(.94);
+}
+
+.scene-fireworks {
+  z-index: 2;
+  height: 68%;
+  inset: 0 0 auto;
+  background-image:
+    linear-gradient(to bottom, rgba(4, 27, 41, .02), rgba(4, 27, 41, .35)),
+    url("assets/fireworks.jpg");
+  background-position: center 48%;
+  background-size: 100% 100%;
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+  opacity: .98;
+}
+
+.scene-tree {
+  z-index: 3;
+  width: 44%;
+  height: 58%;
+  inset: auto 0 0 auto;
+  background-image:
+    linear-gradient(to top, rgba(7, 29, 23, .38), transparent 55%),
+    url("assets/christmas-tree.jpg");
+  background-position: 62% center;
+  border-left: 7px solid rgba(244, 237, 218, .72);
+  filter: saturate(.82);
+}
+
+.scene-caption {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 4;
+  color: white;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(20px, 3vw, 34px);
+  font-style: italic;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .55);
+}
+
 footer {
   height: 82px;
   display: grid;
@@ -403,6 +499,24 @@ footer {
   pointer-events: none;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(310px, 58%) minmax(210px, 42%);
+  }
+
+  .layout .content {
+    padding: 16px 24px 12px;
+  }
+
+  .photo-scene {
+    margin: 0 24px 10px;
+  }
+
+  .year-mark { margin: 10px 0 4px; }
+  footer { height: 58px; }
+}
 
 @media (max-height: 700px) {
   .card-shell { min-height: 560px; }
